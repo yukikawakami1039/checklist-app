@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>デンマーク留学 パッキングチェックリスト</title>
+    <style>
+      :root {
+        --bg: #f3f5f8;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #172033;
+        --muted: #6b7280;
+        --line: #e6e9ef;
+        --accent: #2563eb;
+        --accent-dark: #1d4ed8;
+        --danger: #b42318;
+        --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Noto Sans JP",
+          sans-serif;
+        line-height: 1.5;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: auto;
+      }
+
+      /* === ヘッダー === */
+      header {
+        background: #210f30;
+        color: #fff;
+        padding: 16px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2);
+      }
+      h1 {
+        font-size: 22px;
+        letter-spacing: -0.03em;
+        margin: 0 0 4px;
+        font-weight: 750;
+      }
+      .subtitle {
+        color: #aeb7c6;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .compact-progress {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 12px 16px;
+      }
+      .progress-labels {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        gap: 12px;
+      }
+      #progressPercent {
+        font-size: 22px;
+        font-weight: 750;
+        color: #fff;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .progress-stats {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+      .badge {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .progress-track {
+        width: 100%;
+        height: 6px;
+        background: #334155;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #3b82f6;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      /* === メインコンテンツ === */
+      main {
+        padding: 26px 20px 70px;
+      }
+      .notice {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 15px 17px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        color: #4b5563;
+        box-shadow: var(--shadow);
+      }
+      .notice b {
+        color: var(--text);
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) auto auto auto auto auto;
+        gap: 8px;
+        margin-bottom: 18px;
+        align-items: center;
+      }
+      .search {
+        min-width: 0;
+        width: 100%;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        outline: none;
+        transition: 0.15s;
+      }
+      .search:focus,
+      .add-form input:focus,
+      .add-form select:focus {
+        border-color: #9bb7f5;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+      }
+      button,
+      .filter {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: #374151;
+        border-radius: 10px;
+        padding: 10px 12px;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.15s;
+      }
+      button:hover,
+      .filter:hover {
+        background: #f8fafc;
+        border-color: #d7dce5;
+      }
+      button:active,
+      .filter:active {
+        transform: translateY(1px);
+      }
+      .filter.active {
+        background: #eaf1ff;
+        border-color: #c9d9fb;
+        color: #1d4ed8;
+        font-weight: 650;
+      }
+      #toggleAdd {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+        font-weight: 650;
+      }
+      #toggleAdd:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+      }
+      #reset {
+        color: #6b7280;
+      }
+
+      .add-form {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        margin-bottom: 20px;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+      .add-form.open {
+        display: block;
+      }
+      .add-form h3 {
+        margin: 0 0 13px;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .add-form input,
+      .add-form select {
+        width: 100%;
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        outline: none;
+      }
+      .form-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 11px;
+      }
+      #addItem {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+      #addItem:hover {
+        background: #1d4ed8;
+      }
+      .delete-btn {
+        margin-left: 8px;
+        border: 0;
+        background: transparent;
+        color: #9ca3af;
+        padding: 3px 6px;
+        font-size: 12px;
+        border-radius: 6px;
+      }
+      .delete-btn:hover {
+        background: #fef2f2;
+        color: var(--danger);
+      }
+
+      /* === カテゴリとアコーディオン === */
+      .category {
+        margin: 28px 0;
+      }
+      .category h2 {
+        font-size: 16px;
+        letter-spacing: -0.01em;
+        margin: 0 0 9px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        user-select: none;
+      }
+      .category h2:hover {
+        opacity: 0.8;
+      }
+      .category h2:before {
+        content: "";
+        width: 3px;
+        height: 17px;
+        background: #cbd5e1;
+        border-radius: 99px;
+        margin-right: 8px;
+      }
+      .category h2 span:first-child {
+        margin-right: auto;
+      }
+      .category-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .category-count {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .toggle-icon {
+        font-size: 10px;
+        color: #94a3b8;
+        transition: transform 0.2s ease;
+      }
+      .category.collapsed .toggle-icon {
+        transform: rotate(-90deg);
+      }
+      .category.collapsed .item {
+        display: none;
+      }
+
+      .item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 12px 13px;
+        margin: 6px 0;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 53px;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+      }
+      .item:hover {
+        border-color: #d7dce5;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+      }
+      .item.done {
+        background: #fafbfc;
+        opacity: 0.58;
+      }
+      .item.done .name {
+        text-decoration: line-through;
+      }
+      input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+        margin: 0;
+        accent-color: var(--accent);
+        flex: none;
+      }
+      .name {
+        font-weight: 620;
+        font-size: 14px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+        line-height: 1.45;
+      }
+      .priority {
+        margin-left: auto;
+        font-size: 11px;
+        border-radius: 999px;
+        padding: 3px 8px;
+        white-space: nowrap;
+        border: 1px solid #e2e6ec;
+        background: #f8fafc;
+        color: #5f6877;
+      }
+      .p1 {
+        background: #f8fafc;
+        color: #374151;
+        border-color: #d7dce5;
+      }
+      .p2 {
+        background: #f8fafc;
+        color: #596273;
+        border-color: #e1e5eb;
+      }
+      .p3 {
+        background: #f8fafc;
+        color: #7a8493;
+        border-color: #e6e9ef;
+      }
+      .empty {
+        color: var(--muted);
+        text-align: center;
+        padding: 45px 20px;
+        background: var(--surface);
+        border: 1px dashed #d8dde6;
+        border-radius: var(--radius);
+      }
+
+      @media (max-width: 850px) {
+        .toolbar {
+          grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+        .search {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 600px) {
+        header {
+          padding: 14px 16px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .subtitle {
+          font-size: 12px;
+          margin-bottom: 12px;
+        }
+        .progress-labels {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+        }
+        main {
+          padding: 18px 14px 50px;
+        }
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .search {
+          grid-column: 1/-1;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .priority {
+          display: none;
+        }
+        .item {
+          padding: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>🇩🇰 デンマーク5か月留学 パッキング</h1>
+        <div class="subtitle">Aug → Jan / DTU想定 · チェック状態は自動保存</div>
+        <div class="compact-progress">
+          <div class="progress-labels">
+            <span id="progressPercent">0%</span>
+            <div class="progress-stats">
+              <span id="progressCount">0 / 0 完了</span>
+              <span id="remaining" class="badge">残り 0</span>
+              <span id="requiredProgress" class="badge">必須: 0 / 0</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-label="完了度">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="notice">
+        <b>使い方：</b
+        >用意できたものにチェック。検索・必要度フィルターも使えます。<br>
+        カテゴリ名（書類・貴重品など）をタップするとリストを折りたためます。不要なものは「削除」ボタンから非表示にできます。
+      </div>
+      <div class="toolbar">
+        <input id="search" class="search" placeholder="🔎 持ち物を検索…" />
+        <button class="filter active" data-filter="all">すべて</button>
+        <button class="filter" data-filter="必須">必須</button>
+        <button class="filter" data-filter="重要">重要</button>
+        <button class="filter" data-filter="便利">便利</button>
+        <button id="reset">チェックをリセット</button>
+        <button id="toggleAdd">＋ 項目を追加</button>
+      </div>
+
+      <div id="addForm" class="add-form">
+        <h3>新しい持ち物を追加</h3>
+        <div class="form-grid">
+          <input id="newName" placeholder="持ち物名（例：洗濯洗剤）" />
+          <input id="newCategory" placeholder="カテゴリ（例：洗面・衛生）" />
+          <select id="newPriority">
+            <option value="必須">必須</option>
+            <option value="重要" selected>重要</option>
+            <option value="便利">便利</option>
+          </select>
+          <input id="newNote" placeholder="メモ・数量など（任意）" />
+        </div>
+        <div class="form-actions">
+          <button id="addItem">追加する</button>
+          <button id="cancelAdd">キャンセル</button>
+        </div>
+      </div>
+
+      <div id="list"></div>
+    </main>
+    <script>
+      const defaultItems = [
+        ["書類・貴重品", "パスポート", "必須", "有効期限を確認"],
+        ["書類・貴重品", "航空券・搭乗情報", "必須", "スマホ＋オフライン保存も"],
+        ["書類・貴重品", "入学・交換留学関連書類", "必須", "Admission/Acceptance等"],
+        ["書類・貴重品", "滞在許可・ビザ関連書類", "必須", "該当する書類をまとめる"],
+        ["書類・貴重品", "海外旅行保険の証明書", "必須", "紙＋PDF"],
+        ["書類・貴重品", "大学の学生証", "必須", "DTUではキャンパス等で使用"],
+        ["書類・貴重品", "日本の学生証", "重要", "帰国後にも使う"],
+        ["書類・貴重品", "運転免許証", "重要", "運転する可能性があるなら"],
+        ["書類・貴重品", "クレジットカード", "必須", "2枚程度に分散推奨"],
+        ["書類・貴重品", "デビットカード", "重要", "予備の決済手段"],
+        ["書類・貴重品", "現金（少額のDKK）", "重要", "到着直後用。大量には不要"],
+        ["書類・貴重品", "緊急連絡先一覧", "重要", "スマホ故障時用に紙でも"],
+        ["書類・貴重品", "証明写真", "便利", "学生証等で必要になる可能性"],
+        ["書類・貴重品", "各種書類のコピー", "重要", "パスポート等のバックアップ"],
+
+        ["衣類・アウター", "長袖Tシャツ", "重要", "4〜6枚"],
+        ["衣類・アウター", "半袖Tシャツ", "重要", "3〜5枚"],
+        ["衣類・アウター", "シャツ・きれいめトップス", "便利", "イベント・食事用に1〜2枚"],
+        ["衣類・アウター", "スウェット・パーカー", "重要", "2〜3枚"],
+        ["衣類・アウター", "セーター・ニット", "重要", "2〜3枚"],
+        ["衣類・アウター", "フリース", "重要", "防寒レイヤー"],
+        ["衣類・アウター", "ヒートテック等の長袖インナー", "重要", "3〜5枚"],
+        ["衣類・アウター", "長袖の保温インナー", "便利", "寒がりなら追加"],
+        ["衣類・アウター", "長ズボン・ジーンズ", "重要", "3〜4本"],
+        ["衣類・アウター", "スウェットパンツ", "便利", "部屋着・移動用"],
+        ["衣類・アウター", "短パン", "便利", "夏・部屋着"],
+        ["衣類・アウター", "下着", "重要", "7〜10日分"],
+        ["衣類・アウター", "靴下", "重要", "7〜10日分"],
+        ["衣類・アウター", "厚手・ウール系靴下", "重要", "冬用2〜4足"],
+        ["衣類・アウター", "パジャマ・部屋着", "重要", "2〜3セット"],
+        ["衣類・アウター", "防水・防風ジャケット", "必須", "デンマークの風雨対策"],
+        ["衣類・アウター", "ダウン・中綿ジャケット", "重要", "冬用"],
+        ["衣類・アウター", "手袋", "重要", "冬用"],
+        ["衣類・アウター", "ニット帽・ビーニー", "重要", "冬用"],
+        ["衣類・アウター", "マフラー・ネックウォーマー", "重要", "冬用"],
+        ["衣類・アウター", "フォーマル寄りの服", "便利", "公式イベント等に1セット"],
+        ["衣類・アウター", "水着", "便利", "旅行・プール・サウナ用"],
+
+        ["靴・バッグ", "普段履きスニーカー", "必須", "歩く量が多いので履き慣れたもの"],
+        ["靴・バッグ", "防水性のある靴", "重要", "雨・冬用"],
+        ["靴・バッグ", "サンダル", "便利", "寮・シャワー・室内用"],
+        ["靴・バッグ", "バックパック", "重要", "通学・旅行用"],
+        ["靴・バッグ", "エコバッグ", "重要", "買い物用"],
+        ["靴・バッグ", "小さめバッグ", "便利", "街歩き・旅行用"],
+        ["靴・バッグ", "スーツケース", "必須", "メイン荷物"],
+        ["靴・バッグ", "サブバッグ・折りたたみバッグ", "重要", "荷物増加対策"],
+        ["靴・バッグ", "スーツケース用ネームタグ", "便利", "紛失対策"],
+
+        ["電子機器", "スマートフォン", "必須", "SIM/eSIM対応を確認"],
+        ["電子機器", "ノートPC", "必須", "授業・課題用"],
+        ["電子機器", "PC充電器", "必須", "USB-Cなら多用途"],
+        ["電子機器", "スマホ充電器", "必須", ""],
+        ["電子機器", "充電ケーブル", "必須", "USB-C/Lightning等"],
+        ["電子機器", "モバイルバッテリー", "重要", "移動・旅行用"],
+        ["電子機器", "イヤホン", "重要", ""],
+        ["電子機器", "電源タップ・延長コード", "重要", "寮で便利"],
+        ["電子機器", "変換プラグ（必要なら）", "重要", "日本のプラグを使うため"],
+        ["電子機器", "USB-Cハブ", "便利", "PC接続用"],
+        ["電子機器", "USBメモリ/SSD", "便利", "バックアップ用"],
+        ["電子機器", "スマートウォッチ等の充電器", "便利", "持っている場合"],
+        ["電子機器", "HDMIケーブル", "便利", "必要な授業・設備がある場合"],
+
+        ["洗面・衛生", "歯ブラシ", "必須", ""],
+        ["洗面・衛生", "歯磨き粉", "必須", ""],
+        ["洗面・衛生", "シャンプー", "重要", "最初の数日〜1週間分でも可"],
+        ["洗面・衛生", "コンディショナー", "重要", "必要なら"],
+        ["洗面・衛生", "ボディソープ", "重要", "最初の数日〜1週間分でも可"],
+        ["洗面・衛生", "洗顔料", "重要", ""],
+        ["洗面・衛生", "化粧水・保湿用品", "便利", "必要なら"],
+        ["洗面・衛生", "ひげ剃り・シェーバー", "重要", ""],
+        ["洗面・衛生", "爪切り", "重要", ""],
+        ["洗面・衛生", "耳かき・綿棒", "便利", ""],
+        ["洗面・衛生", "タオル", "重要", "2〜3枚"],
+        ["洗面・衛生", "バスタオル", "必須", "2枚程度"],
+        ["洗面・衛生", "速乾タオル", "便利", "旅行・ジム用"],
+        ["洗面・衛生", "洗濯ネット", "重要", "複数"],
+        ["洗面・衛生", "折りたたみ洗濯バッグ/ランドリーバッグ", "便利", ""],
+        ["洗面・衛生", "ティッシュ", "便利", "到着直後用"],
+        ["洗面・衛生", "ウェットティッシュ", "便利", "旅行・掃除用"],
+        ["洗面・衛生", "マスク", "便利", ""],
+        ["洗面・衛生", "常備薬", "重要", "普段使うもの"],
+        ["洗面・衛生", "絆創膏・簡易救急用品", "便利", ""],
+        ["洗面・衛生", "コンタクト用品・眼鏡", "重要", "使用者のみ"],
+
+        ["生活・寮", "ベッドシーツ", "重要", "寮で支給されない場合"],
+        ["生活・寮", "枕カバー", "重要", "寮で支給されない場合"],
+        ["生活・寮", "枕", "便利", "こだわりがある場合"],
+        ["生活・寮", "掛け布団・寝袋", "便利", "寮の備品次第。事前確認"],
+        ["生活・寮", "アイマスク", "便利", ""],
+        ["生活・寮", "耳栓", "便利", "寮生活の騒音対策"],
+        ["生活・寮", "ハンガー", "重要", "数本。現地購入でも可"],
+        ["生活・寮", "収納袋・圧縮袋", "重要", "荷物整理"],
+        ["生活・寮", "S字フック", "便利", ""],
+        ["生活・寮", "小型南京錠", "便利", "スーツケース・ロッカー用"],
+        ["生活・寮", "折りたたみ傘", "重要", "風が強いのでレインウェア優先"],
+        ["生活・寮", "レインウェア", "必須", "雨・風対策"],
+        ["生活・寮", "水筒・ボトル", "便利", ""],
+        ["生活・寮", "マグカップ", "便利", "現地購入でも可"],
+
+        ["キッチン・食事", "箸", "便利", "日本食用"],
+        ["キッチン・食事", "菜箸", "便利", "自炊するなら"],
+        ["キッチン・食事", "小さめの調味料", "便利", "持込制限・重量に注意"],
+        ["キッチン・食事", "日本のインスタント食品", "便利", "現地で買えるものも多い"],
+        ["キッチン・食事", "日本の調味料", "便利", "必要なものだけ"],
+        ["キッチン・食事", "弁当箱", "便利", ""],
+        ["キッチン・食事", "保冷バッグ", "便利", ""],
+        ["キッチン・食事", "キッチン用品", "重要", "寮の共用設備・備品を確認してから"],
+
+        ["勉強・大学", "ノート", "重要", "最初は1〜2冊で十分"],
+        ["勉強・大学", "筆記用具", "必須", "ボールペン・シャーペン等"],
+        ["勉強・大学", "シャーペン替芯", "便利", ""],
+        ["勉強・大学", "消しゴム", "便利", ""],
+        ["勉強・大学", "電卓", "便利", "授業で必要なら"],
+        ["勉強・大学", "USBメモリ/SSD", "便利", "電子機器欄と重複可"],
+        ["勉強・大学", "イヤホン/ヘッドホン", "重要", "オンライン授業・自習用"],
+        ["勉強・大学", "PCスタンド", "便利", "長時間作業用"],
+        ["勉強・大学", "小型文房具セット", "便利", "現地購入でも可"],
+
+        ["旅行・外出", "小型財布", "重要", "カード中心で使いやすいもの"],
+        ["旅行・外出", "パスポートケース", "便利", ""],
+        ["旅行・外出", "デイパック", "重要", ""],
+        ["旅行・外出", "折りたたみバッグ", "便利", "帰国時の荷物対策"],
+        ["旅行・外出", "ネックピロー", "便利", "長距離移動用"],
+        ["旅行・外出", "アイマスク", "便利", ""],
+        ["旅行・外出", "旅行用ポーチ", "重要", ""],
+        ["旅行・外出", "スーツケースベルト", "便利", ""],
+
+        ["日本・交流", "日本のお菓子", "便利", "友達作り・International event用"],
+        ["日本・交流", "日本の小さなお土産", "便利", "必要なら"],
+        ["日本・交流", "日本の国旗グッズ", "便利", "交流イベント用"],
+        ["日本・交流", "家族・友人の写真", "便利", "部屋に飾る用"],
+        ["日本・交流", "日本食のレシピ/簡単な調理メモ", "便利", "自炊するなら"],
+
+        ["出発前に確認", "SIM/eSIM・通信プラン", "必須", "到着直後に通信できる状態に"],
+        ["出発前に確認", "銀行・カードの海外利用設定", "必須", "利用停止にならないよう確認"],
+        ["出発前に確認", "スマホのバックアップ", "必須", "写真・認証情報等"],
+        ["出発前に確認", "2段階認証のバックアップ", "必須", "海外でSMSが使えない場合に備える"],
+        ["出発前に確認", "パスワード管理・復旧手段", "重要", ""],
+        ["出発前に確認", "重要書類をクラウド保存", "必須", "オフラインでも見られるように"],
+        ["出発前に確認", "寮の備品・寝具・キッチン設備確認", "必須", "重複購入防止"],
+        ["出発前に確認", "荷物の重量・サイズ確認", "必須", "航空会社の規定に合わせる"],
+        ["出発前に確認", "日本の自宅の鍵・貴重品確認", "重要", ""],
+        ["出発前に確認", "出発日の交通・空港アクセス確認", "必須", ""],
+      ];
+
+      // 追加されたカスタム項目を取得
+      const customKey = "dtu-packing-custom-2026";
+      let customItems = JSON.parse(localStorage.getItem(customKey) || "[]");
+
+      // 削除されたデフォルト項目を取得
+      const deletedKey = "dtu-packing-deleted-2026";
+      let deletedItems = JSON.parse(localStorage.getItem(deletedKey) || "[]");
+
+      // 折りたたまれたカテゴリを取得
+      const collapsedKey = "dtu-packing-collapsed-2026";
+      let collapsedCategories = JSON.parse(localStorage.getItem(collapsedKey) || "[]");
+
+      // デフォルト項目から削除済みのものを除外し、カスタム項目を結合
+      let items = defaultItems.filter(item => !deletedItems.some(d => d[0] === item[0] && d[1] === item[1]));
+      items.push(...customItems);
+
+      const key = "dtu-packing-2026";
+      let checked = JSON.parse(localStorage.getItem(key) || "{}");
+      let filter = "all";
+      let search = "";
+
+      function save() {
+        localStorage.setItem(key, JSON.stringify(checked));
+      }
+      
+      function render() {
+        const list = document.getElementById("list");
+        const q = search.trim().toLowerCase();
+        const groups = {};
+        for (const [cat, name, p, note] of items) {
+          if (filter !== "all" && p !== filter) continue;
+          if (q && !(cat + " " + name + " " + note).toLowerCase().includes(q))
+            continue;
+          (groups[cat] ||= []).push([name, p, note]);
+        }
+        list.innerHTML = "";
+        if (!Object.keys(groups).length) {
+          list.innerHTML =
+            '<div class="empty">該当する持ち物がありません。</div>';
+        }
+        for (const cat of Object.keys(groups)) {
+          const sec = document.createElement("section");
+          sec.className = "category";
+          
+          // 折りたたみ状態の復元
+          if (collapsedCategories.includes(cat)) {
+            sec.classList.add("collapsed");
+          }
+
+          const h = document.createElement("h2");
+          h.innerHTML = `<span>${cat}</span><div class="category-info"><span class="category-count">${groups[cat].filter((x) => checked[x[0]]).length}/${groups[cat].length}</span><span class="toggle-icon">▼</span></div>`;
+          
+          // アコーディオンの開閉イベント
+          h.addEventListener("click", () => {
+            sec.classList.toggle("collapsed");
+            if (sec.classList.contains("collapsed")) {
+              if (!collapsedCategories.includes(cat)) {
+                collapsedCategories.push(cat);
+              }
+            } else {
+              collapsedCategories = collapsedCategories.filter((c) => c !== cat);
+            }
+            localStorage.setItem(collapsedKey, JSON.stringify(collapsedCategories));
+          });
+          
+          sec.appendChild(h);
+          
+          for (const [name, p, note] of groups[cat]) {
+            const row = document.createElement("label");
+            row.className = "item" + (checked[name] ? " done" : "");
+            
+            // すべての項目に削除ボタンを表示する
+            row.innerHTML = `<input type="checkbox" ${checked[name] ? "checked" : ""}><div style="flex:1"><div class="name">${name}</div><div class="note">${note}</div></div><span class="priority ${p === "必須" ? "p1" : p === "重要" ? "p2" : "p3"}">${p}</span><button type="button" class="delete-btn" title="この項目を削除">削除</button>`;
+            
+            row.querySelector("input").addEventListener("change", (e) => {
+              checked[name] = e.target.checked;
+              save();
+              render();
+            });
+
+            // 削除ボタンの処理
+            const del = row.querySelector(".delete-btn");
+            if (del) {
+              del.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (confirm(`「${name}」をリストから削除しますか？`)) {
+                  // カスタム項目かどうかを判定
+                  const isCustom = customItems.some((x) => x[0] === cat && x[1] === name);
+                  if (isCustom) {
+                    // カスタム項目ならlocalStorageから削除
+                    customItems = customItems.filter((x) => !(x[0] === cat && x[1] === name));
+                    localStorage.setItem(customKey, JSON.stringify(customItems));
+                  } else {
+                    // デフォルト項目なら削除リストに追加して保存
+                    deletedItems.push([cat, name]);
+                    localStorage.setItem(deletedKey, JSON.stringify(deletedItems));
+                  }
+                  
+                  // 表示用の配列からも削除
+                  items = items.filter((x) => !(x[0] === cat && x[1] === name));
+                  // チェック状態もクリーンアップ
+                  delete checked[name];
+                  
+                  save();
+                  render();
+                }
+              });
+            }
+            sec.appendChild(row);
+          }
+          list.appendChild(sec);
+        }
+        
+        // 達成度の計算（削除した項目は分母から自動で除外されます）
+        const total = items.length,
+          done = items.filter((x) => checked[x[1]]).length;
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        const requiredItems = items.filter((x) => x[2] === "必須");
+        const requiredDone = requiredItems.filter((x) => checked[x[1]]).length;
+        
+        document.getElementById("progressPercent").textContent = `${percent}%`;
+        document.getElementById("progressCount").textContent =
+          `${done} / ${total} 完了`;
+        document.getElementById("progressFill").style.width = `${percent}%`;
+        document.getElementById("requiredProgress").textContent =
+          `必須: ${requiredDone} / ${requiredItems.length}`;
+        document.getElementById("remaining").textContent =
+          `残り ${total - done}`;
+      }
+      document.getElementById("search").addEventListener("input", (e) => {
+        search = e.target.value;
+        render();
+      });
+      document.querySelectorAll(".filter").forEach((b) =>
+        b.addEventListener("click", () => {
+          filter = b.dataset.filter;
+          document
+            .querySelectorAll(".filter")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          render();
+        }),
+      );
+      document.getElementById("reset").addEventListener("click", () => {
+        if (confirm("すべてのチェックをリセットしますか？")) {
+          checked = {};
+          save();
+          render();
+        }
+      });
+
+      const addForm = document.getElementById("addForm");
+      document.getElementById("toggleAdd").addEventListener("click", () => {
+        addForm.classList.toggle("open");
+        if (addForm.classList.contains("open"))
+          document.getElementById("newName").focus();
+      });
+      document.getElementById("cancelAdd").addEventListener("click", () => {
+        addForm.classList.remove("open");
+      });
+      document.getElementById("addItem").addEventListener("click", () => {
+        const name = document.getElementById("newName").value.trim();
+        const category =
+          document.getElementById("newCategory").value.trim() || "その他";
+        const priority = document.getElementById("newPriority").value;
+        const note = document.getElementById("newNote").value.trim();
+        if (!name) {
+          alert("持ち物名を入力してください。");
+          return;
+        }
+        if (items.some((x) => x[0] === category && x[1] === name)) {
+          alert("同じカテゴリに同じ名前の項目があります。");
+          return;
+        }
+        const item = [category, name, priority, note];
+        customItems.push(item);
+        items.push(item);
+        localStorage.setItem(customKey, JSON.stringify(customItems));
+        document.getElementById("newName").value = "";
+        document.getElementById("newCategory").value = "";
+        document.getElementById("newNote").value = "";
+        addForm.classList.remove("open");
+        filter = "all";
+        document
+          .querySelectorAll(".filter")
+          .forEach((x) => x.classList.remove("active"));
+        document
+          .querySelector('.filter[data-filter="all"]')
+          .classList.add("active");
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>
